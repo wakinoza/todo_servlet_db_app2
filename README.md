@@ -1,6 +1,5 @@
 # Todo App on AWS
 
-
 Spring Bootで作成したTodoアプリをAWSへ段階的にデプロイすることを目的とした学習プロジェクトです。
 
 小規模な構成からAWSサービスを一つずつ導入し、各サービスの役割や採用理由を理解しながら、実務を意識したシステム構成へ段階的に改善していきます。
@@ -23,7 +22,11 @@ Spring Bootで作成したTodoアプリをAWSへ段階的にデプロイする�
 
 ✅ ECS(Fargate)導入
 
-⬜ 運用体制の導入
+✅ 運用体制の導入
+- ALBのアクセスログをCloudWatch Logsへ出力し、リクエストの処理結果を確認できるようにする。
+- RDSのエラーログをCloudWatch Logsへ出力し、データベースのエラー調査に利用する。
+- ECSのメトリクスをCloudWatchで監視し、希望タスク数と実行タスク数の不一致が一定の条件を満たした場合にアラームを発生させる。
+- CloudWatch AlarmとSNSを連携し、アラーム発生時にメールで通知する。
 
 ## AWSの構成
 
@@ -72,7 +75,25 @@ Internet
                   ▼
              ECS(Fargate)
 
+AWS運用・監視
++---------------------+
+| CloudWatch Logs     |
+| - ALB access logs   |
+| - RDS error logs    |
++---------------------+
 
++---------------------+
+| Amazon CloudWatch   |
+| - ECS metrics       |
+| - CloudWatch Alarm  |
++----------+----------+
+           |
+           | Alarm通知
+           v
++---------------------+
+| Amazon SNS          |
+| Email notification  |
++---------------------+
 
 ```
 
@@ -105,6 +126,8 @@ Internet
 - Amazon ECS(Fargate)
 - Amazon Elastic Container Registry
 - Amazon CloudWatch Logs
+- Amazon CloudWatch Logs
+- Amazon Simple Notification Service（SNS）
 
 ### Container
 
